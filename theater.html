@@ -128,10 +128,13 @@ pickedEl.onclick=e=>{
   if(a==="del")p.splice(i,1);
   else{const j=a==="up"?i-1:i+1;[p[i],p[j]]=[p[j],p[i]];}
   renderPick();
-  const again=pickedEl.querySelector(`[data-act="${a}"][data-i="${a==="up"?i-1:a==="down"?i+1:i}"]:not(:disabled)`);
-  if(again)again.focus();
+  /* 重繪後原按鈕已不存在，焦點依序移到：新位置的同類型可用按鈕 → 該位置其他可用按鈕 → 「選三張牌」標題 */
+  const pos=a==="up"?i-1:a==="down"?i+1:i;
+  const usable=sel=>pickedEl.querySelector(sel+":not(:disabled)");
+  (usable(`[data-act="${a}"][data-i="${pos}"]`)||usable(`[data-act][data-i="${pos}"]`)||pickTitle).focus();
 };
-clearBtn.onclick=()=>{st.picks=[];renderPick();};
+const pickTitle=document.getElementById("pickTitle");
+clearBtn.onclick=()=>{st.picks=[];renderPick();pickTitle.focus();};
 
 /* ---------- 舞台 ---------- */
 const pickView=document.getElementById("pickView"),stageView=document.getElementById("stageView");
