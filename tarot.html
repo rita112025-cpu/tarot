@@ -192,7 +192,8 @@ function cardFile(c){
 /* 畫面最大約 200px 寬，一律使用 400px 縮圖；首屏的牌用 eager 並提高優先權 */
 function cardImg(c,eager){
   const load=eager?'fetchpriority="high"':'loading="lazy"';
-  return `<img src="cards/thumb/${cardFile(c)}" alt="${esc(c.zh)}" width="400" height="600" ${load}>`;
+  const base=cardFile(c).replace(/\.webp$/,"");
+  return `<picture><source type="image/avif" srcset="cards/thumb/${base}.avif"><img src="cards/thumb/${base}.webp" alt="${esc(c.zh)}" width="400" height="600" ${load}></picture>`;
 }
 const BACK=`<svg viewBox="0 0 140 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <rect x="1" y="1" width="138" height="208" rx="10" fill="var(--back)"/>
