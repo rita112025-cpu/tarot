@@ -80,12 +80,14 @@
   </footer>
 </div>
 
+<script src="common.js"></script>
 <script src="theater-data.js"></script>
 <script>
 const CARDS=THEATER_CARDS,byNo=n=>CARDS[n-1];
 const ROLES=["第一張・事件","第二張・轉折","第三張・線索或代價"];
 const ACTS=["第一幕・事件","第二幕・轉折","第三幕・結局"];
-const imgOf=(c,eager)=>`<img class="lc" src="cards/thumb/lenormand-${String(c.n).padStart(2,"0")}-${c.slug}.webp" alt="${c.n} ${c.zh}" width="400" height="600"${eager?"":' loading="lazy"'}>`;
+/* 牌面圖片由 common.js 的 cardImg() 產生（AVIF／WebP，240px 小圖與縮圖）；sizes 是該處畫面上的大約 CSS 寬度 */
+const imgOf=(c,sizes)=>cardImg(`lenormand-${String(c.n).padStart(2,"0")}-${c.slug}.webp`,{alt:c.n+" "+c.zh,cls:"lc",sizes});
 const fill=(s,a)=>s.replaceAll("{A}",a.t);
 
 /* 狀態：picks 為選牌順序（牌號）；c1、c2 為兩幕的選擇（0 或 1，未選為 null） */
@@ -94,12 +96,12 @@ const st={picks:[],c1:null,c2:null};
 /* ---------- 選牌 ---------- */
 const pickedEl=document.getElementById("picked"),libEl=document.getElementById("lib");
 const startBtn=document.getElementById("startBtn"),clearBtn=document.getElementById("clearBtn"),statusEl=document.getElementById("pickStatus");
-libEl.innerHTML=CARDS.map(c=>`<button class="pick" data-n="${c.n}" aria-pressed="false">${imgOf(c)}<span>${c.n} ${c.zh}</span></button>`).join("");
+libEl.innerHTML=CARDS.map(c=>`<button class="pick" data-n="${c.n}" aria-pressed="false">${imgOf(c,"100px")}<span>${c.n} ${c.zh}</span></button>`).join("");
 function renderPick(){
   const p=st.picks;
   pickedEl.innerHTML=ROLES.map((r,i)=>{
     const c=p[i]?byNo(p[i]):null;
-    return `<div class="pslot"><div class="role">${r}</div><div class="art">${c?imgOf(c,true):`<div class="empty">尚未選</div>`}</div>
+    return `<div class="pslot"><div class="role">${r}</div><div class="art">${c?imgOf(c,"130px"):`<div class="empty">尚未選</div>`}</div>
       <div class="nm">${c?c.n+" "+c.zh:""}</div>
       ${c?`<div class="tools">
         <button class="tool" data-act="up" data-i="${i}" ${i===0?"disabled":""} aria-label="把${c.zh}往前移">◀</button>
@@ -152,11 +154,11 @@ function choiceHTML(step,labels,hints){
   return `<div class="choices">${labels.map((l,i)=>`<button class="choice" data-step="${step}" data-c="${i}"><span>${l}</span>${hints?`<small>${hints[i]}</small>`:""}</button>`).join("")}</div>`;
 }
 function actHTML(k,c,body,id){
-  return `<div class="act" id="${id}"><h2 tabindex="-1">${ACTS[k]}</h2><div class="lead">${imgOf(c,true)}<div class="readings">${body}</div></div></div>`;
+  return `<div class="act" id="${id}"><h2 tabindex="-1">${ACTS[k]}</h2><div class="lead">${imgOf(c,"64px")}<div class="readings">${body}</div></div></div>`;
 }
 function renderStage(){
   const [A,B,C]=st.picks.map(byNo),cur=st.c1===null?0:st.c2===null?1:2;
-  stripEl.innerHTML=[A,B,C].map((c,i)=>`<figure class="${i===cur?"now":i>cur?"dim":""}">${imgOf(c,true)}<figcaption>${ROLES[i].split("・")[0]}・${c.zh}</figcaption></figure>`).join("");
+  stripEl.innerHTML=[A,B,C].map((c,i)=>`<figure class="${i===cur?"now":i>cur?"dim":""}">${imgOf(c,"96px")}<figcaption>${ROLES[i].split("・")[0]}・${c.zh}</figcaption></figure>`).join("");
   let h="";
   // 第一幕
   h+=actHTML(0,A,`<p>${A.e}</p>`+(st.c1===null?choiceHTML(1,A.c1):`<p class="done">你選擇：${A.c1[st.c1]}</p>`),"act1");
