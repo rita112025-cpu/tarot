@@ -14,7 +14,7 @@
 ## 範圍與限制
 
 - 塔羅只使用正位；雷諾曼本身不分正逆位。
-- 塔羅 78 張與雷諾曼 36 張的牌面，都是 `cards/` 資料夾內 AI 生成的新藝術風格 WebP 圖片，另有 400px 縮圖放在 `cards/thumb/`、240px 小圖放在 `cards/sm/`（頁面只讀取縮圖與小圖，由瀏覽器依顯示寬度與螢幕密度用 `srcset` 挑選），檔名格式 `major-00-fool.webp`、`wands-01-ace.webp`、`lenormand-01-rider.webp`（類別-序號-英文名）；雷諾曼圖上已有撲克牌角標。
+- 塔羅 78 張與雷諾曼 36 張的牌面，都是 `cards/` 資料夾內 AI 生成的新藝術風格 WebP 圖片，縮圖放在 `cards/thumb/`（WebP 400px、AVIF 512px）、小圖放在 `cards/sm/`（WebP 與 AVIF 都是 240px）。頁面只讀取縮圖與小圖：支援 AVIF 的瀏覽器用 AVIF，否則用 WebP，尺寸由瀏覽器依顯示寬度與螢幕密度用 `srcset` 挑選，檔名格式 `major-00-fool.webp`、`wands-01-ace.webp`、`lenormand-01-rider.webp`（類別-序號-英文名）；雷諾曼圖上已有撲克牌角標。
 - 雷諾曼牌序與撲克牌對應依常見的 36 張 Petit Lenormand 排列。
 - 大牌陣 9×4 只排出牌位、標出代表牌（女士 29／男士 28）與上下左右相鄰牌，不自動產生整體解讀，也不含宮位讀法。
 - 今日一牌依瀏覽器本機日期計算；其他抽牌使用 `crypto.getRandomValues`，結果不儲存、不送出資料。

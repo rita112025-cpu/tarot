@@ -11,11 +11,14 @@ function hashKey(key){let h=2166136261;for(const ch of key){h^=ch.charCodeAt(0);
 
 /* ---------- 呈現 ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-/* 牌面圖片：cards/sm 為 240px、cards/thumb 為 400px，瀏覽器依 sizes 與螢幕密度自行挑選。
-   sizes 是該圖在畫面上的大約 CSS 寬度；首屏的牌用 eager 並提高優先權。 */
+/* 牌面圖片：支援 AVIF 的瀏覽器用 AVIF（cards/sm 240px、cards/thumb 512px），
+   否則用 WebP（cards/sm 240px、cards/thumb 400px）。瀏覽器依 sizes 與螢幕密度自行挑選尺寸。
+   file 傳 .webp 檔名；sizes 是該圖在畫面上的大約 CSS 寬度；首屏的牌用 eager 並提高優先權。 */
 function cardImg(file,{alt="",sizes="200px",eager=false,cls=""}={}){
   const load=eager?'fetchpriority="high"':'loading="lazy"';
-  return `<img${cls?` class="${cls}"`:""} src="cards/thumb/${file}" srcset="cards/sm/${file} 240w, cards/thumb/${file} 400w" sizes="${sizes}" alt="${esc(alt)}" width="400" height="600" ${load}>`;
+  const base=file.replace(/\.webp$/,"");
+  return `<picture><source type="image/avif" srcset="cards/sm/${base}.avif 240w, cards/thumb/${base}.avif 512w" sizes="${sizes}">`+
+    `<img${cls?` class="${cls}"`:""} src="cards/thumb/${base}.webp" srcset="cards/sm/${base}.webp 240w, cards/thumb/${base}.webp 400w" sizes="${sizes}" alt="${esc(alt)}" width="400" height="600" ${load}></picture>`;
 }
 function openLater(els){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
