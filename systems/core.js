@@ -3,8 +3,13 @@
    所有內容只在瀏覽器內處理，不送出任何資料。
 
    每個系統檔以 registerSystem() 註冊一個轉接物件（adapter），介面如下：
-     id、label、kind（"draw"：隨機產生）、dataVersion、data（資料來源說明）
+     id、label、kind（"draw"：隨機產生；"chart"：依時間計算）、dataVersion、data（資料來源說明）
      options      ：可選設定，例如張數 [{value,label}]；沒有則為 null
+     optionsLabel ：（選用）設定選單的標題，預設「張數」
+     defaultChecked：（選用）false 表示預設不勾選
+     controlsHtml()、bindControls()：（選用）額外輸入欄位的 HTML 與事件綁定
+     collect()    ：（選用）執行前讀取額外輸入，回傳值放在 input.extra；不合格時丟出錯誤
+     prepare()    ：（選用）執行前的非同步準備，例如載入計算程式；回傳 Promise
      validate()   ：資料結構自我檢查，回傳 {pass, items:[{name,pass,detail}]}
      run(input,rng)：產生 Reading；draw 類只能透過傳入的 rng 取亂數
      render(r)    ：回傳結果 HTML 字串，不得改動 r
@@ -53,12 +58,12 @@ function multiPrompt(question, readings){
   const q = (question || "").trim();
   const labels = readings.map(r => systemById(r.system).label);
   const rules = [
-    "不要重新起卦或重新抽牌，不要另外產生隨機結果，也不要替換任何系統的結果。",
+    "不要重新起卦、重新抽牌或重新計算，不要另外產生隨機結果，也不要替換任何系統的結果。",
     "以下各系統的結果就是本次實際結果，請直接依資料解讀。",
     "各系統分開解讀，每一段都要標明使用的是哪個系統的框架。",
     "不得因為多個系統的結果相近，就宣稱可信度提高；不要把不同系統的結果合併成單一結論。",
     "各系統都屬象徵性解讀，目前無法以科學方法驗證其預測能力；請區分象徵性詮釋與客觀事實。",
-    "標示「本站自撰」的文字是本網站自撰的簡短說明，不是《易經》原文或特定塔羅、雷諾曼書籍的原文，請勿當成經典引用。",
+    "標示「本站自撰」的文字是本網站自撰的簡短說明，不是《易經》原文或特定塔羅、雷諾曼、La Vera Sibilla 書籍的原文，請勿當成經典引用。",
     "資訊不足以回答時，請直接說明不足，不要硬編。"
   ];
   const steps = [

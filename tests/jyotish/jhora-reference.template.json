@@ -1,0 +1,121 @@
+{
+ "note": "JHora 對照值範本。請複製成 tests/jyotish/jhora-reference.json 再填寫；本檔保持空白。所有數值都必須是你在 Jagannatha Hora 實際看到的，不要用本站結果代填。",
+ "howTo": [
+  "1. 在 JHora 依下方 settingsChecklist 設定，並在 settingsUsed 記下實際選到的選項名稱。",
+  "2. 每個 case 以 localDate、localTime 與 utcOffset 輸入（JHora 的時區欄填 utcOffset，夏令時間已含在內，不要再另外加夏令時間）。",
+  "3. 在 jhora 欄填入 JHora 顯示的月亮：rashiIndex（1 = Mesha/Aries … 12 = Meena/Pisces）、星座內度分秒、nakshatraIndex（1 = Ashwini … 27 = Revati，見 data/jyotish-names.js）、pada，以及 JHora 原本顯示的文字 displayed。",
+  "4. 在 repo 根目錄執行  node tests/jyotish/check-jhora.cjs"
+ ],
+ "settingsChecklist": [
+  "Ayanamsa：Lahiri（本站用 Swiss Ephemeris 的 SE_SIDM_LAHIRI = 1；若 JHora 另有 Lahiri 的其他變體，請記下實際選項名稱）",
+  "地心（geocentric），不是地表（topocentric）",
+  "位置類型：本站為視位置（apparent，Swiss Ephemeris 預設，含光行時、光行差、章動）；請記下 JHora 對應選項的實際名稱",
+  "時區：使用本表的 utcOffset（與本站換算結果相同）",
+  "出生地：地心月亮位置與地點無關，可填任一地點，但請記下所填地點"
+ ],
+ "settingsUsed": {
+  "jhoraVersion": "",
+  "ayanamsa": "",
+  "geocentricOrTopocentric": "",
+  "positionType": "",
+  "timezoneEntry": "",
+  "place": ""
+ },
+ "cases": [
+  {
+   "id": "B1",
+   "localDate": "1975-07-15",
+   "localTime": "06:30",
+   "tz": "Asia/Taipei",
+   "utcOffset": "UTC+09:00",
+   "utc": "1975-07-14T21:30:00Z",
+   "jhora": {
+    "rashiIndex": null,
+    "degInSign": {
+     "d": null,
+     "m": null,
+     "s": null
+    },
+    "nakshatraIndex": null,
+    "pada": null,
+    "displayed": ""
+   }
+  },
+  {
+   "id": "B2",
+   "localDate": "1990-03-21",
+   "localTime": "14:45",
+   "tz": "Asia/Kolkata",
+   "utcOffset": "UTC+05:30",
+   "utc": "1990-03-21T09:15:00Z",
+   "jhora": {
+    "rashiIndex": null,
+    "degInSign": {
+     "d": null,
+     "m": null,
+     "s": null
+    },
+    "nakshatraIndex": null,
+    "pada": null,
+    "displayed": ""
+   }
+  },
+  {
+   "id": "B3",
+   "localDate": "2001-11-05",
+   "localTime": "23:10",
+   "tz": "America/New_York",
+   "utcOffset": "UTC−05:00",
+   "utc": "2001-11-06T04:10:00Z",
+   "jhora": {
+    "rashiIndex": null,
+    "degInSign": {
+     "d": null,
+     "m": null,
+     "s": null
+    },
+    "nakshatraIndex": null,
+    "pada": null,
+    "displayed": ""
+   }
+  },
+  {
+   "id": "B4",
+   "localDate": "1962-01-20",
+   "localTime": "04:00",
+   "tz": "Europe/London",
+   "utcOffset": "UTC+00:00",
+   "utc": "1962-01-20T04:00:00Z",
+   "jhora": {
+    "rashiIndex": null,
+    "degInSign": {
+     "d": null,
+     "m": null,
+     "s": null
+    },
+    "nakshatraIndex": null,
+    "pada": null,
+    "displayed": ""
+   }
+  },
+  {
+   "id": "B5",
+   "localDate": "2012-08-30",
+   "localTime": "18:20",
+   "tz": "Australia/Sydney",
+   "utcOffset": "UTC+10:00",
+   "utc": "2012-08-30T08:20:00Z",
+   "jhora": {
+    "rashiIndex": null,
+    "degInSign": {
+     "d": null,
+     "m": null,
+     "s": null
+    },
+    "nakshatraIndex": null,
+    "pada": null,
+    "displayed": ""
+   }
+  }
+ ]
+}

@@ -10,7 +10,7 @@
 <style>
 /* 多系統並排頁專屬；共用樣式在 style.css */
 :root{--wrap-w:1080px}
-.systems{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0;display:flex;flex-direction:column;gap:10px}
+.systems{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0;display:flex;flex-direction:column;gap:10px}
 .systems legend{font-family:var(--f-head);font-weight:700;padding:0 6px}
 .sys-opt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .sys-opt label{display:flex;gap:8px;align-items:center;cursor:pointer}
@@ -22,6 +22,8 @@
 .sys-card[data-system="yijing"]{--sys:var(--red)}
 .sys-card[data-system="tarot"]{--sys:var(--gold)}
 .sys-card[data-system="lenormand"]{--sys:var(--muted)}
+.sys-card[data-system="sibilla"]{--sys:var(--red)}
+.sys-card[data-system="jyotish"]{--sys:var(--ink)}
 .sys-card h2{font-size:20px}
 .sys-card.failed{border-top-color:var(--red)}
 .sym-banner{font-size:13px;line-height:1.6;background:var(--gold-soft);border-radius:6px;padding:8px 10px;margin:0}
@@ -34,6 +36,19 @@
 .mini-spread figure{margin:0;width:84px;display:flex;flex-direction:column;gap:4px}
 .mini-spread figcaption{font-size:12px;color:var(--muted);text-align:center}
 .mini-spread img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;display:block}
+.mini-spread svg{width:100%;aspect-ratio:2/3;display:block;font-family:var(--f-body,inherit)}
+.mini-spread svg.rev{transform:rotate(180deg)}
+.jy-birth{flex-basis:100%;min-width:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 0 0 clamp(0px,4vw,26px)}
+.jy-birth label{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;max-width:100%}
+.jy-birth input[type=text],.jy-birth input[type=date],.jy-birth input[type=time]{padding:6px 8px;font-size:14px;max-width:100%}
+.jy-birth input[type=text]{width:min(13em,100%)}
+.jy-birth .jy-conv{flex-basis:100%;margin:0}
+.jy-birth p{flex-basis:100%;margin:0}
+.jy-table{border-collapse:collapse;width:100%;font-size:13px}
+.jy-table th,.jy-table td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+.jy-table th{font-weight:500;color:var(--muted);width:34%}
+.jy-table td{overflow-wrap:anywhere}
+.jy-warn{font-size:13px;line-height:1.6;border-left:3px solid var(--red);padding:4px 10px;margin:0}
 .hex{display:flex;flex-direction:column-reverse;gap:6px}
 .yl{display:grid;grid-template-columns:2.6em 96px 1fr;gap:10px;align-items:center;font-size:13px}
 .yl-pos{color:var(--muted)}
@@ -55,7 +70,7 @@
     <a class="home" href="./">← 塔羅與雷諾曼</a>
     <div class="eyebrow">MULTI-SYSTEM · 並排</div>
     <h1>多系統並排</h1>
-    <p class="note">同一個問題，勾選的每個系統各自起卦或抽牌，結果並排顯示。各系統分開呈現，本頁不把結果合併成單一結論。</p>
+    <p class="note">同一個問題，勾選的每個系統各自起卦、抽牌或計算，結果並排顯示。各系統分開呈現，本頁不把結果合併成單一結論。</p>
   </header>
 
   <div class="row">
@@ -69,7 +84,7 @@
   </fieldset>
 
   <div class="row">
-    <button class="btn" id="run">一起起卦／抽牌</button>
+    <button class="btn" id="run">一起起卦／抽牌／計算</button>
     <p class="status" id="status" role="status" aria-live="polite"></p>
   </div>
 
@@ -85,17 +100,24 @@
 
   <footer>
     <p class="note">本頁各系統皆為象徵性解讀，僅供自我反思參考，無法以科學方法驗證，也不構成任何醫療、法律、財務或心理判斷。起卦與抽牌使用瀏覽器的 crypto.getRandomValues；結果不儲存、不送出資料。標示「本站自撰」的文字是本站撰寫的白話說明，不是經典或特定書籍原文。</p>
+    <p class="note">印度占星的月亮位置以 Swiss Ephemeris 2.10.04（Astrodienst AG，AGPL-3.0）計算，在瀏覽器內執行；星曆檔與計算程式都從本站載入。本站程式碼採 AGPL-3.0 授權，原始碼：<a href="https://github.com/rita112025-cpu/tarot">github.com/rita112025-cpu/tarot</a>（AGPL-3.0 不涵蓋牌圖：牌圖為 AI 生成，版權保留，說明見原始碼 README）。</p>
   </footer>
 </div>
 
 <script src="common.js"></script>
 <script src="data/tarot-data.js"></script>
 <script src="data/lenormand-data.js"></script>
+<script src="data/sibilla-data.js"></script>
+<script src="data/jyotish-names.js"></script>
 <script src="vendor/yijing/hexagrams.js"></script>
+<script src="vendor/swisseph/swisseph.js"></script>
+<script src="systems/jyotish-engine.js"></script>
 <script src="systems/core.js"></script>
 <script src="systems/yijing.js"></script>
 <script src="systems/tarot.js"></script>
 <script src="systems/lenormand.js"></script>
+<script src="systems/sibilla.js"></script>
+<script src="systems/jyotish.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -105,19 +127,22 @@
     let v;
     try { v = s.validate(); } catch (e) { v = { pass: false, items: [{ name: "檢查執行", pass: false, detail: e.message }] }; }
     const failed = v.items.filter(i => !i.pass).map(i => i.name + (i.detail ? "（" + i.detail + "）" : ""));
+    s._ok = v.pass;
     return `<div class="sys-opt">
-      <label><input type="checkbox" name="sys" value="${s.id}" ${v.pass ? "checked" : "disabled"}> ${esc(s.label)}</label>
-      ${s.options ? `<label class="note">張數 <select id="opt-${s.id}" ${v.pass ? "" : "disabled"}>${s.options.map(o => `<option value="${o.value}">${esc(o.label)}</option>`).join("")}</select></label>` : ""}
+      <label><input type="checkbox" name="sys" value="${s.id}" ${v.pass ? (s.defaultChecked === false ? "" : "checked") : "disabled"}> ${esc(s.label)}</label>
+      ${s.options ? `<label class="note">${esc(s.optionsLabel || "張數")} <select id="opt-${s.id}" ${v.pass ? "" : "disabled"}>${s.options.map(o => `<option value="${o.value}">${esc(o.label)}</option>`).join("")}</select></label>` : ""}
+      ${v.pass && s.controlsHtml ? s.controlsHtml() : ""}
       ${v.pass ? "" : `<span class="err">資料檢查未通過，暫停使用：${esc(failed.join("；"))}</span>`}
     </div>`;
   }).join("");
+  MULTI_SYSTEMS.forEach(s => { if (s._ok && s.bindControls) s.bindControls(); });
 
   function errorCard(s, message){
     return `<article class="sys-card failed" data-system="${s.id}"><h2>${esc(s.label)}</h2>
       <p class="err" role="alert">這個系統這次沒有產生結果：${esc(message)}</p></article>`;
   }
 
-  function runAll(){
+  async function runAll(){
     const question = $("q").value.trim();
     const chosen = [...document.querySelectorAll('input[name="sys"]:checked')].map(i => systemById(i.value));
     if (!chosen.length){
@@ -126,12 +151,16 @@
     }
     const createdAt = new Date().toISOString();
     const readings = [], cards = [];
-    chosen.forEach(s => {
+    $("run").disabled = true;
+    $("status").textContent = "產生中…";
+    for (const s of chosen) {
       try {
         const v = s.validate();
         if (!v.pass) throw new Error("資料檢查未通過：" + v.items.filter(i => !i.pass).map(i => i.name).join("、"));
         const opt = $("opt-" + s.id);
-        const r = s.run({ question, createdAt, option: opt ? opt.value : null }, MULTI_RNG);
+        const extra = s.collect ? s.collect() : null;
+        if (s.prepare) await s.prepare();
+        const r = s.run({ question, createdAt, option: opt ? opt.value : null, extra }, MULTI_RNG);
         cards.push(`<article class="sys-card" data-system="${s.id}" aria-labelledby="h-${s.id}">
           <h2 id="h-${s.id}">${esc(s.label)}</h2>
           ${symbolicBanner(s.label)}
@@ -141,10 +170,11 @@
         </article>`);
         readings.push(r);
       } catch (e) {
-        console.error("[multi] " + s.id, e);
+        if (!e.userInput) console.error("[multi] " + s.id, e);
         cards.push(errorCard(s, e.message));
       }
-    });
+    }
+    $("run").disabled = false;
     $("cards").innerHTML = cards.join("");
 
     if (readings.length){
