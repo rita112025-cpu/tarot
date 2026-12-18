@@ -14,7 +14,7 @@
 | `tests/` | `multi-checks.cjs`：multi.html 驗收檢查（需 Node 與 Playwright）；`check-vendor.cjs`：檢查易經副本雜湊 |
 | `style.css` | 三頁共用的色彩與版面樣式（只用系統字型，不連外部字型服務） |
 | `tabs.js` | 分頁切換，含方向鍵與無障礙屬性 |
-| `common.js` | 塔羅頁與雷諾曼頁共用的隨機、日期、牌面圖片、翻牌動畫與「給 AI 解讀」區塊；小劇場也用它產生牌面圖片 |
+| `common.js` | 塔羅頁、雷諾曼頁與多系統並排頁（multi.html）共用的隨機、日期、牌面圖片、翻牌動畫與「給 AI 解讀」區塊；小劇場也用它產生牌面圖片 |
 
 ## 範圍與限制
 

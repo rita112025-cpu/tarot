@@ -13,7 +13,7 @@ console.log((ok ? "PASS" : "FAIL") + "  副本雜湊與 SOURCE.json 相同  " + 
 const src = process.argv[2];
 if (src){
   const f = path.join(path.resolve(src), meta.sourcePath);
-  if (!fs.existsSync(f)){ console.log("FAIL  找不到 " + f); fail++; }
+  if (!fs.existsSync(f)){ console.log("FAIL  找不到 " + f + "（來源分支 " + meta.sourceBranch + " 若尚未合併，該 checkout 的目前分支可能沒有此檔）"); fail++; }
   else { const s = sha(f), same = s === local; if (!same) fail++; console.log((same ? "PASS" : "FAIL") + "  與來源 checkout 的 " + meta.sourcePath + " 相同  " + s); }
 } else console.log("SKIP  未提供 yijing checkout 路徑，未比對來源");
 process.exit(fail ? 1 : 0);

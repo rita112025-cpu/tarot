@@ -1,5 +1,5 @@
 /* multi.html 驗收檢查（對應整合規格 §8 的 A2–A7、A9、A10，以及資料檢查失敗時的降級行為）。
-   需求：Node 18+ 與 Playwright（npm i -D playwright，並安裝 Chromium）。
+   需求：Node 18+ 與 Playwright（npm i --no-save playwright，並安裝 Chromium）。
    用法：在 repo 根目錄執行  node tests/multi-checks.cjs
    以內建的本機 HTTP 伺服器提供檔案，不連外部網路。 */
 const { chromium } = require("playwright");
@@ -22,7 +22,7 @@ function serve(){
       let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
       if (p.endsWith("/")) p += "index.html";
       const f = path.join(ROOT, p);
-      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ rsp.writeHead(404); rsp.end(); return; }
+      if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ rsp.writeHead(404); rsp.end(); return; }
       rsp.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream" });
       fs.createReadStream(f).pipe(rsp);
     }).listen(0, "127.0.0.1", () => res(srv));

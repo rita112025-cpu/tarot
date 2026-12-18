@@ -17,7 +17,7 @@
 .sys-opt input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold)}
 .sys-opt select{padding:6px 10px;font-size:14px}
 .sys-opt .err{color:var(--red);font-size:13px}
-.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;align-items:start}
 .sys-card{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--sys,var(--gold));border-radius:10px;min-width:0}
 .sys-card[data-system="yijing"]{--sys:var(--red)}
 .sys-card[data-system="tarot"]{--sys:var(--gold)}
@@ -99,13 +99,11 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const VALID = {};   // id → validate() 結果
 
   /* 系統清單：載入時先做資料檢查，未通過的系統不能勾選 */
   $("sysList").innerHTML = MULTI_SYSTEMS.map(s => {
     let v;
     try { v = s.validate(); } catch (e) { v = { pass: false, items: [{ name: "檢查執行", pass: false, detail: e.message }] }; }
-    VALID[s.id] = v;
     const failed = v.items.filter(i => !i.pass).map(i => i.name + (i.detail ? "（" + i.detail + "）" : ""));
     return `<div class="sys-opt">
       <label><input type="checkbox" name="sys" value="${s.id}" ${v.pass ? "checked" : "disabled"}> ${esc(s.label)}</label>

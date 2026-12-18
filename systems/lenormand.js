@@ -47,7 +47,7 @@ registerSystem((() => {
 
     render(r){
       return `<div class="block-h">${esc(r.computed.spread)}${srcTag("computed")}</div>
-        <div class="mini-spread">${r.items.map(it => `<figure><figcaption>${esc(it.position)}</figcaption>${cardImg(it.file, { alt: it.n + " " + it.name, cls: "lc", sizes: "84px" })}</figure>`).join("")}</div>
+        <div class="mini-spread">${r.items.map(it => `<figure><figcaption>${esc(it.position)}</figcaption>${cardImg(it.file, { alt: it.n + " " + it.name, sizes: "84px" })}</figure>`).join("")}</div>
         ${r.items.map(it => `<div class="reading" data-text-source="${it.textSource}">
           <div class="pos">${esc(it.position)}</div>
           <div class="nm">${it.n}　${esc(it.name)}</div>
