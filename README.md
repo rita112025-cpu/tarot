@@ -29,11 +29,11 @@
 - 雷諾曼小劇場的故事是依牌面象徵自行創作的虛構情節，不是占卜結果，也不是傳統牌義原文；全程不抽牌、不洗牌。
 - 牌義為依傳統整理的象徵性解讀，無法以科學方法驗證，不構成醫療、法律或財務判斷。
 - La Vera Sibilla 的牌面是本站的 SVG 文字卡（花色、點數、義大利名），沒有使用出版牌組的圖；含正逆位，各 50%。
-- 印度占星只計算月亮的恆星黃道星座、nakshatra 與 pada（當下天象，或依出生日期、時間與 IANA 時區），不計算上升星座、宮位、其他行星與 dasha。出生資料只在記憶體中使用，不寫入 localStorage、不放進網址，預設不放進 AI 提示詞。星曆範圍為 1800–2399 年。
+- 印度占星只計算月亮的恆星黃道星座、nakshatra 與 pada（當下天象，或依出生日期、時間與 IANA 時區），不計算上升星座、宮位、其他行星與 dasha。出生資料只在記憶體中使用，不寫入 localStorage、不放進網址，預設不放進 AI 提示詞；出生月亮的 AI 提示詞只放星座、nakshatra、pada 與整數度的約略黃經，精確數值只顯示在畫面上。星曆範圍為 1800–2399 年。
 
 ## 授權
 
 - 程式碼採 **GNU Affero General Public License v3.0**（AGPL-3.0），全文見 `LICENSE`（取自 SPDX license-list-data 的 `text/AGPL-3.0-only.txt`）。採用 AGPL 是因為印度占星使用 Swiss Ephemeris，其授權為 AGPL 或付費 Professional License 二擇一；Swiss Ephemeris 本身的授權條款見 `vendor/swisseph/LICENSE`。
 - 依 AGPL，透過網路提供本站時須讓使用者能取得對應原始碼；`multi.html` 頁尾附原始碼連結。
-- `cards/` 內 AI 生成的牌面圖片**不在** AGPL 的涵蓋範圍內；圖片的使用條件另行說明（目前尚未訂定）。
+- 牌圖為 AI 生成，版權保留，未經作者書面同意不得重製、散布或作商業使用；程式碼授權 AGPL-3.0 不涵蓋牌圖。
 - `data/sources/la-vera-sibilla-52-cards.csv` 為使用者提供的牌名清單。

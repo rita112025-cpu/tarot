@@ -193,22 +193,30 @@ registerSystem((() => {
           <div class="note">中文名稱為本站譯名${srcTag("self-authored")}</div></div>`).join("")}`;
     },
 
+    /* J1：完整數值。J2（出生月亮）：只放星座、nakshatra、pada 與整數度的約略黃經，
+       不放精確黃經與 ayanamsa 數值，避免反推出生時間；出生日期、時間、時區只在使用者勾選時加入。 */
     promptBlock(r){
       const c = r.computed, b = r.birth;
-      const hide = b && !b.include;
-      return [
+      const head = [
         "模式：" + c.modeName + "。只計算月亮位置，沒有上升星座、宮位、其他行星與 dasha，請不要自行推算或補上這些項目，也不要重新計算。",
-        "黃道：恆星黃道（sidereal）；座標：地心、視位置；計算程式：" + c.engine + "。",
-        "ayanamsa：" + c.ayanamsaName + "，數值 " + (hide ? "約 " + c.ayanamsa.toFixed(1) + "°" : c.ayanamsa.toFixed(4) + "°（含章動）") + "。",
-        ...(hide ? [
-          "計算時間（UTC）：使用者選擇不把出生時間放進提示詞，因此不列出。",
-          "為保護出生資料，ayanamsa 與月亮位置只列出較低的精度（精確數值可用來反推出生時間）。",
-          "月亮星座（rashi）：第 " + c.rashi + " 個，" + r.items[0].roman + "（本站譯名：" + r.items[0].name + "），星座內約 " + Math.floor(c.inSign) + "°。"
-        ] : [
-          "計算時間（UTC）：" + isoUtc(new Date(c.utc)) + (b ? "；出生當地時間 " + b.date + " " + b.time + "（" + b.tz + "，" + b.offset + "）" : "") + "。",
-          "月亮恆星黃經：" + c.moonLon.toFixed(4) + "°。",
-          "月亮星座（rashi）：第 " + c.rashi + " 個，" + r.items[0].roman + "（本站譯名：" + r.items[0].name + "），星座內 " + dms(c.inSign) + "。"
-        ]),
+        "黃道：恆星黃道（sidereal）；座標：地心、視位置；計算程式：" + c.engine + "。"
+      ];
+      const body = b ? [
+        "ayanamsa：" + c.ayanamsaName + "。",
+        b.include
+          ? "計算時間（UTC）：" + isoUtc(new Date(c.utc)) + "；出生當地時間 " + b.date + " " + b.time + "（" + b.tz + "，" + b.offset + "）。"
+          : "計算時間（UTC）：使用者選擇不把出生時間放進提示詞，因此不列出。",
+        "為保護出生資料，月亮位置只列到整數度，不列 ayanamsa 數值（精確數值可用來反推出生時間）。",
+        "月亮恆星黃經：約 " + Math.floor(c.moonLon) + "°。",
+        "月亮星座（rashi）：第 " + c.rashi + " 個，" + r.items[0].roman + "（本站譯名：" + r.items[0].name + "），星座內約 " + Math.floor(c.inSign) + "°。"
+      ] : [
+        "ayanamsa：" + c.ayanamsaName + "，數值 " + c.ayanamsa.toFixed(4) + "°（含章動）。",
+        "計算時間（UTC）：" + isoUtc(new Date(c.utc)) + "。",
+        "月亮恆星黃經：" + c.moonLon.toFixed(4) + "°。",
+        "月亮星座（rashi）：第 " + c.rashi + " 個，" + r.items[0].roman + "（本站譯名：" + r.items[0].name + "），星座內 " + dms(c.inSign) + "。"
+      ];
+      return [
+        ...head, ...body,
         "月亮 nakshatra：第 " + c.nakshatra + " 個，" + r.items[1].roman + "（本站譯名：" + r.items[1].name + "），第 " + c.pada + " pada。",
         ...(c.near.length ? ["注意：月亮距離" + c.near.join("與") + "分界不到 " + EDGE + "°，不同 ayanamsa 或時間誤差可能改變結果；請把這點寫進解讀。"] : []),
         "本系統只提供計算結果，沒有本站撰寫的詮釋文字；若依傳統說明其象徵意義，請標明是象徵性詮釋。"

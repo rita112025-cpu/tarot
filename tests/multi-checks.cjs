@@ -111,11 +111,12 @@ function serve(){
   const lonShown = parseFloat((j2.match(/月亮恆星黃經\s+([\d.]+)°/) || [])[1]);
   check("J2", "B1 月亮恆星黃經與 swetest 基準差 < 1 角分（畫面顯示到 0.0001°）", Math.abs(lonShown - B1.moonSidLon) * 3600 < 60, "畫面 " + lonShown + "，基準 " + B1.moonSidLon);
   let pj = await page.textContent("#aiMulti-p");
-  check("J2", "預設：提示詞不含出生日期、時間、時區與精確數值", !/1975|06:30|Asia\/Taipei|21:30/.test(pj) && !pj.includes(B1.moonSidLon.toFixed(4)) && pj.includes("使用者選擇不把出生時間放進提示詞"));
+  const noExact = t => !/\d+\.\d+°/.test(t.slice(t.indexOf("印度占星（月亮） ═══"))) && !/\d+′/.test(t);
+  check("J2", "預設：提示詞不含出生日期、時間、時區，只有整數度的約略黃經", !/1975|06:30|Asia\/Taipei|21:30/.test(pj) && noExact(pj) && pj.includes("月亮恆星黃經：約 " + Math.floor(B1.moonSidLon) + "°") && /第 \d+ pada/.test(pj) && pj.includes("使用者選擇不把出生時間放進提示詞"));
   await page.check("#jyInclude");
   await jyRun();
   pj = await page.textContent("#aiMulti-p");
-  check("J2", "勾選後：提示詞含出生當地時間、時區與 UTC", pj.includes("1975-07-15 06:30") && pj.includes("Asia/Taipei") && pj.includes("1975-07-14 21:30:00 UTC"));
+  check("J2", "勾選後：提示詞含出生當地時間、時區與 UTC，月亮位置仍只到整數度", pj.includes("1975-07-15 06:30") && pj.includes("Asia/Taipei") && pj.includes("1975-07-14 21:30:00 UTC") && noExact(pj));
   check("J2", "出生資料不在網址中", !/1975|Taipei/.test(page.url()), page.url());
   await page.fill("#jyDate", "1962-01-20"); await page.fill("#jyTime", "04:00"); await page.fill("#jyTz", "Europe/London"); await page.check("#jyConfirm");
   await jyRun();
