@@ -1,0 +1,161 @@
+{
+ "note": "由原生 swetest 實際執行產生，不是手寫數值。比對容許值：月亮恆星黃經差 < 1 角分。",
+ "generatedBy": "tests/jyotish/make-swetest-fixture.cjs",
+ "swetestVersion": "2.10.04",
+ "sidMode": "SE_SIDM_LAHIRI (1)",
+ "ephemeris": "semo_18.se1, sepl_18.se1",
+ "edir": "執行時的 -edir 只含上述兩個星曆檔（與 vendor/swisseph/ephe 相同），不含 swe_deltat.txt，因此與 WASM 一樣使用程式庫內建的 Delta T 表",
+ "rows": [
+  {
+   "id": "1800-01-02T00:00:00Z",
+   "utc": "1800-01-02T00:00:00Z",
+   "args": "-b2.1.1800 -ut00:00:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 339.7880296,
+   "moonLat": -2.794956,
+   "moonSpeed": 12.2250218
+  },
+  {
+   "id": "1850-06-15T03:20:00Z",
+   "utc": "1850-06-15T03:20:00Z",
+   "args": "-b15.6.1850 -ut03:20:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 128.5567762,
+   "moonLat": 1.2739056,
+   "moonSpeed": 14.231897
+  },
+  {
+   "id": "1900-03-01T00:00:00Z",
+   "utc": "1900-03-01T00:00:00Z",
+   "args": "-b1.3.1900 -ut00:00:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 310.6726376,
+   "moonLat": 4.8735297,
+   "moonSpeed": 15.3437777
+  },
+  {
+   "id": "1947-08-14T18:30:00Z",
+   "utc": "1947-08-14T18:30:00Z",
+   "args": "-b14.8.1947 -ut18:30:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 93.9835686,
+   "moonLat": 4.2672473,
+   "moonSpeed": 15.086604
+  },
+  {
+   "id": "1969-07-20T20:17:00Z",
+   "utc": "1969-07-20T20:17:00Z",
+   "args": "-b20.7.1969 -ut20:17:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 164.4412612,
+   "moonLat": -1.3631435,
+   "moonSpeed": 12.7274736
+  },
+  {
+   "id": "2000-01-01T12:00:00Z",
+   "utc": "2000-01-01T12:00:00Z",
+   "args": "-b1.1.2000 -ut12:00:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 199.470529,
+   "moonLat": 5.1707405,
+   "moonSpeed": 12.0212639
+  },
+  {
+   "id": "2024-04-08T18:18:00Z",
+   "utc": "2024-04-08T18:18:00Z",
+   "args": "-b8.4.2024 -ut18:18:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 355.1760274,
+   "moonLat": 0.3465696,
+   "moonSpeed": 14.9943877
+  },
+  {
+   "id": "2026-12-18T00:00:00Z",
+   "utc": "2026-12-18T00:00:00Z",
+   "args": "-b18.12.2026 -ut00:00:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 340.8386849,
+   "moonLat": 3.4846251,
+   "moonSpeed": 13.0049236
+  },
+  {
+   "id": "2050-01-01T06:00:00Z",
+   "utc": "2050-01-01T06:00:00Z",
+   "args": "-b1.1.2050 -ut06:00:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 357.4797418,
+   "moonLat": 3.1555429,
+   "moonSpeed": 13.4102911
+  },
+  {
+   "id": "2100-02-28T23:59:00Z",
+   "utc": "2100-02-28T23:59:00Z",
+   "args": "-b28.2.2100 -ut23:59:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 195.5674462,
+   "moonLat": -4.2541926,
+   "moonSpeed": 14.4669636
+  },
+  {
+   "id": "2200-07-04T12:00:00Z",
+   "utc": "2200-07-04T12:00:00Z",
+   "args": "-b4.7.2200 -ut12:00:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 344.5838107,
+   "moonLat": 1.442585,
+   "moonSpeed": 13.7559606
+  },
+  {
+   "id": "2399-12-31T12:00:00Z",
+   "utc": "2399-12-31T12:00:00Z",
+   "args": "-b31.12.2399 -ut12:00:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 289.2845236,
+   "moonLat": 1.029114,
+   "moonSpeed": 11.9482085
+  },
+  {
+   "id": "B1",
+   "utc": "1975-07-14T21:30:00Z",
+   "local": "1975-07-15 06:30",
+   "tz": "Asia/Taipei",
+   "offset": "UTC+09:00",
+   "args": "-b14.7.1975 -ut21:30:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 166.1001469,
+   "moonLat": -3.9240735,
+   "moonSpeed": 14.214184
+  },
+  {
+   "id": "B2",
+   "utc": "1990-03-21T09:15:00Z",
+   "local": "1990-03-21 14:45",
+   "tz": "Asia/Kolkata",
+   "offset": "UTC+05:30",
+   "args": "-b21.3.1990 -ut09:15:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 267.0657218,
+   "moonLat": -2.1653418,
+   "moonSpeed": 12.667031
+  },
+  {
+   "id": "B3",
+   "utc": "2001-11-06T04:10:00Z",
+   "local": "2001-11-05 23:10",
+   "tz": "America/New_York",
+   "offset": "UTC−05:00",
+   "args": "-b6.11.2001 -ut04:10:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 79.8807144,
+   "moonLat": 1.4133634,
+   "moonSpeed": 13.6109262
+  },
+  {
+   "id": "B4",
+   "utc": "1962-01-20T04:00:00Z",
+   "local": "1962-01-20 04:00",
+   "tz": "Europe/London",
+   "offset": "UTC+00:00",
+   "args": "-b20.1.1962 -ut04:00:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 89.6417767,
+   "moonLat": -2.2342752,
+   "moonSpeed": 12.2578867
+  },
+  {
+   "id": "B5",
+   "utc": "2012-08-30T08:20:00Z",
+   "local": "2012-08-30 18:20",
+   "tz": "Australia/Sydney",
+   "offset": "UTC+10:00",
+   "args": "-b30.8.2012 -ut08:20:00 -p1 -sid1 -fPlbs -head -eswe",
+   "moonSidLon": 298.0134287,
+   "moonLat": 4.9656134,
+   "moonSpeed": 13.5193432
+  }
+ ]
+}
