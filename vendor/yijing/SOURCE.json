@@ -1,0 +1,10 @@
+{
+  "note": "易經資料的釘選副本。請勿手動修改 hexagrams.js；更新時從來源 repo 重新複製，並同步更新 commit 與 sha256，再執行 node tests/check-vendor.cjs。",
+  "file": "vendor/yijing/hexagrams.js",
+  "sourceRepo": "rita112025-cpu/yijing",
+  "sourcePath": "data/hexagrams.js",
+  "sourceCommit": "096c629ab5efc1de88488a06af06b5625627881a",
+  "sourceBranch": "main",
+  "sourcePR": "rita112025-cpu/yijing#2（已以 merge commit 合併，commit 保留在 main 歷史）",
+  "sha256": "6d49470f046426e25355379ebc30e028c305f44dd6d67b8c98fed1e4df7b362b"
+}
